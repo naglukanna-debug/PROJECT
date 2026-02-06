@@ -1,0 +1,108 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B0B0E">
+  <title>{% block title %}33 ПОЛК ДШВ{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Офіційні новини, інженерні спроможності, підготовка та рекрутинг.{% endblock %}">
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="{% block og_title %}33 ПОЛК ДШВ{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}Офіційний інформаційний ресурс.{% endblock %}">
+  <meta property="og:type" content="website">
+
+  <!-- CSS -->
+  <link rel="preload" href="{% static 'css/style.css' %}" as="style">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar__row">
+      <div class="topbar__left">
+        <span class="topbar__tag">ОФІЦІЙНИЙ САЙТ</span>
+        <span class="muted">33polkdshv.mil.gov.ua</span>
+      </div>
+      <div class="topbar__right">
+        <a class="topbar__link" href="tel:+380000000000">+380 00 000 00 00</a>
+        <a class="btn btn--sm btn--ghost" href="{% url 'sitepages:contacts' %}">Звернення</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="container header__row">
+      <a class="brand" href="{% url 'sitepages:home' %}">
+        <img class="brand__logo" src="{% static 'img/media/1.jpg' %}" alt="Шеврон">
+        <div class="brand__text">
+          <div class="brand__title">33 ПОЛК ДШВ</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="{% url 'sitepages:about' %}">Про полк</a>
+        <a href="{% url 'sitepages:engineering' %}">Інженерія ДШВ</a>
+        <a href="/news/">Новини</a>
+        <a href="/media/">Медіа</a>
+        <a class="nav__cta" href="{% url 'sitepages:join' %}">Приєднатись</a>
+        <a href="{% url 'sitepages:contacts' %}">Контакти</a>
+      </nav>
+
+      <button class="burger" type="button" aria-label="menu" data-burger>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" data-mobile-nav>
+      <a href="{% url 'sitepages:about' %}">Про полк</a>
+      <a href="{% url 'sitepages:engineering' %}">Інженерія ДШВ</a>
+      <a href="/news/">Новини</a>
+      <a href="/media/">Медіа</a>
+      <a href="{% url 'sitepages:join' %}">Приєднатись</a>
+      <a href="{% url 'sitepages:contacts' %}">Контакти</a>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__title">Контакти</div>
+        <div class="muted">Телефон: <a class="link" href="tel:+380000000000">+380 66 437 29 88</a></div>
+        <div class="muted">Email: info@33polkdshv.mil.gov.ua</div>
+      </div>
+      <div>
+        <div class="footer__title">Розділи</div>
+        <div class="footer__links">
+          <a class="link" href="/news/">Новини</a>
+          <a class="link" href="{% url 'sitepages:engineering' %}">Інженерія</a>
+          <a class="link" href="{% url 'sitepages:join' %}">Рекрутинг</a>
+        </div>
+      </div>
+      <div class="muted">© {% now "Y" %} 33 ПОЛК ДШВ. Офіційний інформаційний ресурс.</div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <a class="to-top" href="#top" aria-label="up">↑</a>
+
+  <!-- JS (тільки в кінці body) -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "sitepages/base.html" %}
+{% block title %}Новини — 33 ПОЛК ДШВ{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h1 class="h1">Новини</h1>
+      <p class="lead muted">Офіційні повідомлення та оновлення.</p>
+    </div>
+
+    <div class="grid grid--3">
+      {% for p in posts %}
+        <article class="card">
+          {% if p.cover %}<img src="{{ p.cover.url }}" alt="" style="width:100%;height:210px;object-fit:cover">{% endif %}
+          <div class="card__body">
+            <div class="meta">{{ p.published_at|date:"d.m.Y" }}</div>
+            <h3 class="h3" style="margin-top:8px">{{ p.title }}</h3>
+            <p class="muted">{{ p.excerpt|default:p.content|truncatechars:140 }}</p>
+            <div style="margin-top:12px">
+              <a class="link" href="{{ p.get_absolute_url }}">Читати →</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <p class="muted">Поки немає опублікованих новин.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

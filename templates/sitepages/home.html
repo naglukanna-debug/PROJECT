@@ -1,0 +1,233 @@
+{% extends "sitepages/base.html" %}
+{% load static %}
+
+{% block title %}33 ПОЛК ДШВ — Головна{% endblock %}
+
+{% block content %}
+
+
+<!-- =Долучення= -->
+<section class="join">
+  <div class="container">
+    <div class="join__head" data-aos="fade-up">
+      <h2 class="join__title">Як долучитись до нас</h2>
+    </div>
+
+    <div class="join__grid" data-aos="fade-up" data-aos-delay="120">
+      <article class="join__card">
+        <div class="join__step">Крок 1</div>
+        <div class="join__text">Обери свій напрям</div>
+        <span class="join__arrow" aria-hidden="true"></span>
+      </article>
+
+      <article class="join__card">
+        <div class="join__step">Крок 2</div>
+        <div class="join__text">Заповни заявку та дочекайся відповіді</div>
+        <span class="join__arrow" aria-hidden="true"></span>
+      </article>
+
+      <article class="join__card">
+        <div class="join__step">Крок 3</div>
+        <div class="join__text">Пройди співбесіду</div>
+        <span class="join__arrow" aria-hidden="true"></span>
+      </article>
+
+      <article class="join__card">
+        <div class="join__step">Крок 4</div>
+        <div class="join__text">Прибудь до нас у визначений час</div>
+      </article>
+    </div>
+
+    <div class="join__cta" data-aos="fade-up" data-aos-delay="200">
+      <a class="btn" href="{% url 'sitepages:join' %}">Подати заявку</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Напрямки -->
+<section class="section">
+  <div class="container">
+    <div class="section__head" data-aos="fade-up">
+      <h2>Ключові напрями інженерії</h2>
+      <p class="lead muted">Фокус на інженерне забезпечення дій підрозділів ДШВ.</p>
+    </div>
+
+    <div class="grid3" data-aos="fade-up" data-aos-delay="120">
+      <article class="card">
+        <div class="card__title">Напрям 01</div>
+        <div class="card__h">Інженерна розвідка</div>
+        <div class="muted">Оцінка маршрутів, перешкод, мінної небезпеки. Підготовка рішень.</div>
+        <div class="card__meta"><a class="link" href="{% url 'sitepages:engineering' %}">Детальніше →</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card__title">Напрям 02</div>
+        <div class="card__h">Фортифікація</div>
+        <div class="muted">Обладнання позицій, укриття, маскування. Підвищення живучості.</div>
+        <div class="card__meta"><a class="link" href="{% url 'sitepages:engineering' %}">Детальніше →</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card__title">Напрям 03</div>
+        <div class="card__h">Мобільність</div>
+        <div class="muted">Розчищення завалів, переправи. Інженерна підтримка маневру.</div>
+        <div class="card__meta"><a class="link" href="{% url 'sitepages:engineering' %}">Детальніше →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="mediaEdit" id="media">
+  <div class="container">
+    <div class="mediaEdit__grid">
+
+      <!-- LEFT / TEXT (sticky) -->
+      <div class="mediaEdit__left">
+        <div class="mediaEdit__pin">
+          <span class="mediaEdit__tag">Реальні кадри</span>
+
+          <h2 class="mediaEdit__title">
+             Робота інженерних підрозділів ДШВ
+          </h2>
+
+     
+
+          <div class="mediaEdit__meta">
+            <div class="mediaEdit__count">
+              <span id="mediaStep">01</span>
+              <span class="mediaEdit__sep">/</span>
+              <span id="mediaTotal">03</span>
+            </div>
+
+            <div class="mediaEdit__dots" id="mediaDots" aria-hidden="true"></div>
+          </div>
+
+          <div class="mediaEdit__link">
+            <a class="link" href="/media/">Перейти до медіа →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT / VISUAL (scroll changes) -->
+      <div class="mediaEdit__right" id="mediaEditStage">
+
+        
+        {% if media %}
+          {% for m in media|slice:":3" %}
+            <article class="mediaEdit__frame{% if forloop.first %} is-active{% endif %}" data-step="{{ forloop.counter }}">
+              <img src="{{ m.image.url }}" alt="{{ m.title|default:'Медіа' }}" loading="lazy">
+              <div class="mediaEdit__overlay" aria-hidden="true"></div>
+              <div class="mediaEdit__caption">
+                <div class="mediaEdit__kicker">{{ m.title|default:"Кадр" }}</div>
+                {% if m.description %}
+                  <div class="mediaEdit__text">{{ m.description }}</div>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+
+        {# 2) Фолбек — твої статичні 3 фото #}
+        {% else %}
+          <article class="mediaEdit__frame is-active" data-step="1">
+            <img src="{% static 'img/media/5.png' %}" alt="Підготовка" loading="lazy">
+            <div class="mediaEdit__overlay" aria-hidden="true"></div>
+            <div class="mediaEdit__caption">
+              <div class="mediaEdit__kicker">Підготовка</div>
+              <div class="mediaEdit__text">Реальні кадри з навчань і бойової роботи</div>
+            </div>
+          </article>
+
+          <article class="mediaEdit__frame" data-step="2">
+            <img src="{% static 'img/media/6.png' %}" alt="Інженерія" loading="lazy">
+            <div class="mediaEdit__overlay" aria-hidden="true"></div>
+            <div class="mediaEdit__caption">
+              <div class="mediaEdit__kicker">Інженерія</div>
+              <div class="mediaEdit__text">Інженерні роботи та підтримка маневру</div>
+            </div>
+          </article>
+
+          <article class="mediaEdit__frame" data-step="3">
+            <img src="{% static 'img/media/9.png' %}" alt="Команда" loading="lazy">
+            <div class="mediaEdit__overlay" aria-hidden="true"></div>
+            <div class="mediaEdit__caption">
+              <div class="mediaEdit__kicker">Команда</div>
+              <div class="mediaEdit__text">Злагодженість, дисципліна, результат</div>
+            </div>
+          </article>
+        {% endif %}
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- NEWS PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section__head" data-aos="fade-up">
+      <h2>Останні новини</h2>
+    </div>
+
+    <div class="grid3" data-aos="fade-up" data-aos-delay="120">
+      <article class="card">
+        <div class="card__title">Оголошення</div>
+        <div class="card__h">Оновлення розділу інженерії</div>
+        <div class="muted">Додано структуру напрямів та матеріали для ознайомлення.</div>
+        <div class="card__meta muted">Сьогодні</div>
+      </article>
+
+      <article class="card">
+        <div class="card__title">Підготовка</div>
+        <div class="card__h">Тренування з мобільності</div>
+        <div class="muted">Практика розчищення маршрутів та інженерного забезпечення.</div>
+        <div class="card__meta muted">Цього тижня</div>
+      </article>
+
+      <article class="card">
+        <div class="card__title">Рекрутинг</div>
+        <div class="card__h">Набір кандидатів</div>
+        <div class="muted">Прийом заявок та консультації щодо вступу.</div>
+        <div class="card__meta muted">Актуально</div>
+      </article>
+    </div>
+
+    <div class="section__more">
+      <a class="btn btn--ghost" href="/news/">Усі новини</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="section__head" data-aos="fade-up">
+      <h2>Питання та відповіді</h2>
+      <p class="lead muted">Коротко про найчастіше.</p>
+    </div>
+
+    <div class="faq" data-aos="fade-up" data-aos-delay="120">
+      <details class="faq__item" open>
+        <summary>Як подати заявку?</summary>
+        <div class="muted">Перейди у розділ “Приєднатись” і заповни форму. Також можна зателефонувати у контактах.</div>
+      </details>
+      <details class="faq__item">
+        <summary>Які напрями доступні?</summary>
+        <div class="muted">Інженерна розвідка, фортифікація, мобільність. Конкретика — після уточнення досвіду.</div>
+      </details>
+      <details class="faq__item">
+        <summary>Чи є навчання?</summary>
+        <div class="muted">Так. Перед допуском до задач — підготовка і стандарти безпеки.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

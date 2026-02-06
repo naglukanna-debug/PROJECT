@@ -1,0 +1,180 @@
+{% extends "sitepages/base.html" %}
+{% block title %}Приєднатись — 33 ПОЛК ДШВ{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h1 class="h1">Рекрутинг</h1>
+      <p class="lead muted">Залиш заявку — зв’яжемося та дамо інструкції по кроках.</p>
+    </div>
+
+    {% if messages %}
+      {% for m in messages %}
+        <div class="card" style="margin-bottom:14px">
+          <div class="card__body">{{ m }}</div>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- CTA -->
+    <div class="recruit-cta">
+      <button class="btn btn--primary" type="button" data-open-recruit>
+        Подати заявку
+      </button>
+      <div class="muted" style="margin-top:10px;font-size:13px">
+        Дані конфіденційні. Після заявки — контакт з рекрутером і уточнення спеціальності.
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="card" style="margin-top:22px">
+      <div class="card__body">
+        <div class="meta">Що буде далі</div>
+        <div class="recruit-steps-inline">
+          <div class="chip"><span>01</span> Контакт з рекрутером</div>
+          <div class="chip"><span>02</span> Уточнення посади та підготовки</div>
+          <div class="chip"><span>03</span> Документи та маршрутизація</div>
+          <div class="chip"><span>04</span> Навчання / підрозділ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ (якщо треба на цій сторінці) -->
+    <div style="margin-top:26px">
+      <h2 class="h2">Питання та відповіді</h2>
+      <p class="muted">Коротко про найчастіше.</p>
+
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__q">Як подати заявку?</summary>
+          <div class="faq__a">Натисни “Подати заявку”, заповни поля та надішли форму. Рекрутер зв’яжеться з тобою.</div>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__q">Які напрями доступні?</summary>
+          <div class="faq__a">Вкажи спеціальність у формі. Якщо не впевнений — обери “Інше” і напиши коротко в повідомленні.</div>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__q">Чи є навчання?</summary>
+          <div class="faq__a">Так. Після контакту з рекрутером буде визначено маршрут підготовки й підрозділ.</div>
+        </details>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="rmodal" id="recruitModal" aria-hidden="true">
+  <div class="rmodal__backdrop" data-close-recruit></div>
+
+  <div class="rmodal__dialog" role="dialog" aria-modal="true" aria-labelledby="recruitTitle">
+    <header class="rmodal__header">
+      <div>
+        <div class="rmodal__kicker">Рекрутинг</div>
+        <h2 class="rmodal__title" id="recruitTitle">Подати заявку</h2>
+        <p class="rmodal__sub muted">Заповни форму — ми зв’яжемось і дамо інструкції по кроках.</p>
+      </div>
+
+      <button class="rmodal__close" type="button" aria-label="Закрити" data-close-recruit>✕</button>
+    </header>
+
+    <div class="rmodal__body">
+      <!-- LEFT -->
+      <aside class="rmodal__side">
+        <div class="stepbox">
+          <div class="stepbox__top">
+            <span class="badge badge--warn">Важливо</span>
+            <span class="badge">Дані конфіденційні</span>
+          </div>
+
+          <h3 class="stepbox__title">Що буде далі</h3>
+
+          <ol class="steps">
+            <li class="steps__item"><span class="steps__n">1</span> Контакт з рекрутером</li>
+            <li class="steps__item"><span class="steps__n">2</span> Уточнення посади та підготовки</li>
+            <li class="steps__item"><span class="steps__n">3</span> Документи та маршрутизація</li>
+            <li class="steps__item"><span class="steps__n">4</span> Навчання / підрозділ</li>
+          </ol>
+
+          <div class="stepbox__note">
+            Заповни поля чітко. Якщо є досвід — коротко вкажи в повідомленні.
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT -->
+      <section class="rmodal__main">
+        <form method="post" class="rform" id="recruitForm" novalidate>
+          {% csrf_token %}
+
+          {{ form.website }}
+
+          <div class="rform__grid">
+            <div class="field {% if form.name.errors %}is-error{% endif %}">
+              <label class="field__label">ПІБ</label>
+              {{ form.name }}
+              {% if form.name.errors %}<div class="err">{{ form.name.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field {% if form.phone.errors %}is-error{% endif %}">
+              <label class="field__label">Номер телефону</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<div class="err">{{ form.phone.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field {% if form.birth_date.errors %}is-error{% endif %}">
+              <label class="field__label">Дата народження</label>
+              {{ form.birth_date }}
+              {% if form.birth_date.errors %}<div class="err">{{ form.birth_date.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field {% if form.email.errors %}is-error{% endif %}">
+              <label class="field__label">Email</label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="err">{{ form.email.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field {% if form.status.errors %}is-error{% endif %}">
+              <label class="field__label">Статус</label>
+              {{ form.status }}
+              {% if form.status.errors %}<div class="err">{{ form.status.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field {% if form.specialty.errors %}is-error{% endif %}">
+              <label class="field__label">Спеціальність</label>
+              {{ form.specialty }}
+              {% if form.specialty.errors %}<div class="err">{{ form.specialty.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field field--full {% if form.message.errors %}is-error{% endif %}">
+              <label class="field__label">Повідомлення (опційно)</label>
+              {{ form.message }}
+              {% if form.message.errors %}<div class="err">{{ form.message.errors }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="rform__actions">
+            <button class="btn btn--ghost" type="button" data-close-recruit>Скасувати</button>
+            <button class="btn btn--primary" type="submit">Надіслати заявку</button>
+          </div>
+
+          {% if form.non_field_errors %}
+            <div class="err" style="margin-top:12px">{{ form.non_field_errors }}</div>
+          {% endif %}
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Auto-open modal if form has errors (після POST) -->
+{% if form.errors %}
+<script>
+  window.__OPEN_RECRUIT_MODAL__ = true;
+</script>
+{% endif %}
+
+{% endblock %}
